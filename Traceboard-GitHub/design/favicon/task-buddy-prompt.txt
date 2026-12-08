@@ -1,0 +1,8 @@
+Tool: built-in image_gen.imagegen
+Selected concept: B - Task Buddy
+Reference: exec-6ad20dad-5a0a-4fc4-8223-d45720d4eef0.png
+Final artwork: task-buddy-master.png
+Exports: web/public/favicon.ico (16, 32, 48), favicon-16.png, favicon-32.png, apple-touch-icon.png (180), task-buddy.png (512)
+
+Final prompt:
+Use case: precise-object-edit / logo-brand. The reference is a three-option favicon concept board. The user selected ONLY the middle option B, Task Buddy. Produce the FINAL standalone square app favicon artwork of that middle design. Remove all presentation background, title, labels, other options and thumbnails. Entire image must be the one near-black square app tile, filling canvas edge-to-edge, with the friendly floppy-eared golden puppy peeking over a golden task card. Keep the original puppy identity and composition: rounded head, two floppy ears, two dark eyes, dark nose and simple happy mouth, two gold paws resting on the card, one bold dark checkmark centered on the card. Simplify details slightly for a tiny browser favicon: thick clean outlines, solid flat shapes, no individual toes, no fur details. Puppy and card together occupy about 84% of image width and 82% height, centered, with consistent black margins. Use single flat champagne honey gold #E1B463 for all dog/card shapes, flat near-black #10100F for full background and facial features/checkmark/outlines. No gradients, no sheen, no textures, no shadows, no dimensional shading, no text, no border, no extra visual elements. Crisp precise logo-like geometry. Square image. Preserve design B, not designs A or C. Final asset, not a mockup.
