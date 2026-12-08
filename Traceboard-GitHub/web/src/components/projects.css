@@ -13,3 +13,7 @@
 .project-section-status button { flex: 1; padding: 10px 0 7px; }
 .work-deck .task-card { margin: 0; }
 
+.directory-entry { display:flex; align-items:center; border-bottom:1px solid var(--line); }
+.directory-entry:last-child { border-bottom:0; }
+.directory-entry .folder-entry { flex:1; min-width:0; border:0; }
+.directory-edit { flex-shrink:0; margin-right:10px; }

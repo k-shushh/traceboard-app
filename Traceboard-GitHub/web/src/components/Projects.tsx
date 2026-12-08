@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Folder, Globe, Building2, ArrowUpRight, Search, FileText, Upload, ArrowLeft, Link, Plus, Bug, ListChecks } from 'lucide-react';
+import { Folder, Globe, Building2, ArrowUpRight, Search, FileText, Upload, ArrowLeft, Link, Plus, Bug, ListChecks, Pencil } from 'lucide-react';
 import { api } from '../api';
 import { type Member, type Project, type Task, type Status, statuses } from '../types';
 import { BoardCard } from './Board';
@@ -7,7 +7,7 @@ import type { BoardView } from '../useBoardPreferences';
 import './projects.css';
 
 type Props = {view: BoardView; busy: boolean; projects: Project[]; tasks: Task[]; members: Member[]; projectId: string;
-  onSelect: (id: string) => void; onEdit: (task: Task) => void; onAdd: (kind: "task" | "bug", status: Status) => void; onMove: (item: Task, status: Status) => void; movingIds: string[]};
+  onEditProject: (project: Project) => void; onSelect: (id: string) => void; onEdit: (task: Task) => void; onAdd: (kind: "task" | "bug", status: Status) => void; onMove: (item: Task, status: Status) => void; movingIds: string[]};
 type Doc = {id: string; name: string; created_at: string; uploader: string};
 const categories = {internal: 'Internal Applications', public: 'Public Facing Applications'} as const;
 
@@ -48,7 +48,7 @@ function Documents({project}: {project: Project}) {
   </section>;
 }
 
-export function Projects({projects,tasks,members,projectId,onSelect,onEdit,onAdd,onMove,movingIds,view,busy}: Props) {
+export function Projects({projects,tasks,members,projectId,onSelect,onEditProject,onEdit,onAdd,onMove,movingIds,view,busy}: Props) {
   const [selected, setSelected] = useState<Record<'task' | 'bug', Status>>({task: 'todo', bug: 'todo'});
   const [expanded, setExpanded] = useState<string[]>([]);
   const [query,setQuery] = useState('');
@@ -95,10 +95,13 @@ export function Projects({projects,tasks,members,projectId,onSelect,onEdit,onAdd
           const open = shared.filter(t => t.project_id === p.id && t.status !== 'done');
           const bugs = open.filter(t => t.kind === 'bug').length;
           const taskCount = open.length - bugs;
-          return <button className="folder-entry" key={p.id} onClick={()=>onSelect(p.id)}><span className="folder-icon"><Folder/></span><span><strong>{p.name}</strong><small>{taskCount} open {taskCount === 1 ? 'task' : 'tasks'} · {bugs} open {bugs === 1 ? 'bug' : 'bugs'}</small></span><ArrowUpRight size={16}/></button>;
+          return <div className="directory-entry" key={p.id}><button className="folder-entry" onClick={()=>onSelect(p.id)}><span className="folder-icon"><Folder/></span><span><strong>{p.name}</strong><small>{taskCount} open {taskCount === 1 ? 'task' : 'tasks'} · {bugs} open {bugs === 1 ? 'bug' : 'bugs'}</small></span><ArrowUpRight size={16}/></button>
+            <button className="directory-edit icon-button" title={'Edit ' + p.name} aria-label={'Edit ' + p.name} onClick={() => onEditProject(p)}><Pencil size={16}/></button>
+          </div>;
         })}{!group.length && <p>{query ? 'No matching projects.' : 'No applications in this category yet.'}</p>}</section>;
     })}</div></div>;
 }
+
 
 
 

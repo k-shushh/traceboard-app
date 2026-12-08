@@ -520,7 +520,7 @@ export default function App() {
                 }
               >
                 <Pencil size={14} />
-                Rename project
+                Edit project
               </button>
             )}
             {page === 'board' && (
@@ -591,7 +591,7 @@ export default function App() {
             </>
           )}
           {page === 'agenda' && (
-            <Projects view={boardView} busy={busy} projects={data.projects} tasks={tasks} members={data.members} projectId={projectId} onSelect={setProjectId} onMove={move} movingIds={movingIds} onAdd={(kind, status) => setDialog({ type: 'task', kind, status })} onEdit={(task) => setDialog({ type: 'task', task })} />
+            <Projects onEditProject={(project) => setDialog({type: 'project', project})} view={boardView} busy={busy} projects={data.projects} tasks={tasks} members={data.members} projectId={projectId} onSelect={setProjectId} onMove={move} movingIds={movingIds} onAdd={(kind, status) => setDialog({ type: 'task', kind, status })} onEdit={(task) => setDialog({ type: 'task', task })} />
           )}
           <Suspense fallback={<p className="muted">Opening this view…</p>}>
             {page === 'notes' && (
@@ -772,7 +772,7 @@ function ProjectDialog({
   const [busy, setBusy] = useState(false);
   return (
     <Modal
-      title={project ? 'Rename project' : 'Create a project'}
+      title={project ? 'Edit project' : 'Create a project'}
       onClose={busy ? () => {} : onClose}
     >
       <form
@@ -782,11 +782,13 @@ function ProjectDialog({
           if (busy) return;
           setBusy(true);
           setError('');
-          const name = String(new FormData(e.currentTarget).get('name') || '').trim();
+          const form = new FormData(e.currentTarget);
+          const name = String(form.get('name') || '').trim();
           try {
             await api(project ? `/projects/${project.id}` : '/projects', project ? 'PUT' : 'POST', {
               name,
-              ...(project ? { expected_name: project.name } : {}),
+              category: form.get('category'),
+              ...(project ? { expected_name: project.name, expected_category: project.category || 'internal' } : {}),
             });
             onSaved();
           } catch (e) {
@@ -809,6 +811,13 @@ function ProjectDialog({
             placeholder="Evaluation platform"
           />
         </label>
+        <label>
+          Application category
+          <select name="category" defaultValue={project?.category || 'internal'} disabled={busy}>
+            <option value="internal">Internal Applications</option>
+            <option value="public">Public Facing Applications</option>
+          </select>
+        </label>
         {error && (
           <p role="alert" className="error">
             {error}
@@ -819,7 +828,7 @@ function ProjectDialog({
             Cancel
           </button>
           <button className="primary" disabled={busy}>
-            {busy ? 'Saving…' : project ? 'Save name' : 'Create project'}
+            {busy ? 'Saving…' : project ? 'Save changes' : 'Create project'}
           </button>
         </div>
       </form>
@@ -915,6 +924,7 @@ function TeamDialog({
     </Modal>
   );
 }
+
 
 
 

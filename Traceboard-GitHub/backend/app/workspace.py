@@ -42,7 +42,7 @@ def project(
     user: User = Depends(current_user),
     db: Session = Depends(get_db),
 ):
-    item = Project(name=data.name, workspace_id=user.workspace_id)
+    item = Project(name=data.name, category=data.category, workspace_id=user.workspace_id)
     db.add(item)
     db.commit()
     return serialize(item)
@@ -64,6 +64,10 @@ def rename_project(
         raise HTTPException(404, "Project not found.")
     if item.name != data.expected_name:
         raise HTTPException(409, "This project was renamed. Close and reopen the dialog to load its current name.")
+    if data.expected_category is not None and item.category != data.expected_category:
+        raise HTTPException(409, "The category changed. Reopen Edit project to see the latest category.")
+    if "category" in data.model_fields_set:
+        item.category = data.category
     item.name = data.name
     db.commit()
     return serialize(item)
@@ -91,3 +95,4 @@ def read(user: User = Depends(current_user), db: Session = Depends(get_db)):
     )
     db.commit()
     return {"ok": True}
+

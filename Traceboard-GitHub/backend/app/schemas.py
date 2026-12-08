@@ -46,11 +46,16 @@ class InviteInput(Input):
     email: EmailStr
 
 
+ProjectCategory = Literal["internal", "public"]
+
+
 class ProjectInput(Input):
+    category: ProjectCategory = "internal"
     name: str = Field(min_length=2, max_length=100)
 
 
 class ProjectEdit(ProjectInput):
+    expected_category: ProjectCategory | None = None
     expected_name: str = Field(min_length=2, max_length=100)
 
 
@@ -132,3 +137,4 @@ class Draft(Input):
 class Convert(Input):
     version: int = Field(ge=1)
     drafts: list[Draft] = Field(min_length=1, max_length=10)
+
